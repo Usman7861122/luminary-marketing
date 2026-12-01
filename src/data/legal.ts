@@ -69,7 +69,7 @@ export const terms: LegalDoc = {
   title: 'Terms and Conditions | Luminary Marketing',
   heading: 'Terms and Conditions',
   eyebrow: 'Legal',
-  description: 'The terms for using the Luminary Marketing Agency website.',
+  description: 'The terms and conditions for using the Luminary Marketing Agency website, including content use, liability and governing law.',
   intro: 'These terms cover your use of this website. By using it, you agree to them. If you do not agree, please do not use the site.',
   sections: [
     { id: 'about', title: 'About these terms', body: [

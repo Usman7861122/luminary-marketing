@@ -7,7 +7,7 @@ export function getStaticPaths() {
 }
 const { project } = Astro.props;
 ---
-<BaseLayout title={`${project.title} | Luminary Marketing`}>
+<BaseLayout title={`${project.title} | Luminary Marketing`} noindex>
   <section class="container-lux py-40">
     <p class="eyebrow">{project.tag}</p>
     <h1 class="h-display mt-6 text-5xl md:text-7xl">{project.title}</h1>

@@ -9,9 +9,49 @@ import Header from '../components/astro/Header.astro';
 import Footer from '../components/astro/Footer.astro';
 import CookieBanner from '../components/react/CookieBanner';
 import { site } from '../data/site';
+import { serviceGroups } from '../data/services';
 
-interface Props { title?: string; description?: string; }
-const { title = `${site.name} | Marketing for aesthetic & medical practices`, description = site.description } = Astro.props;
+interface Props { title?: string; description?: string; image?: string; noindex?: boolean; }
+const { title = 'Luminary Marketing Agency | Medical Aesthetics Marketing', description = site.description, image = '/images/og-default.jpg', noindex = false } = Astro.props;
+
+const origin = (Astro.site ?? new URL('https://www.luminarymarketingagency.com')).origin;
+const canonical = new URL(Astro.url.pathname, origin).href;
+const ogImage = new URL(image, origin).href;
+const orgId = `${origin}/#organization`;
+
+const crumbNames: Record<string, string> = { about: 'About', services: 'Services', difference: 'The Luminary Difference', contact: 'Contact', privacy: 'Privacy Policy', terms: 'Terms and Conditions', cookies: 'Cookie Policy', disclaimer: 'Disclaimer', accessibility: 'Accessibility Statement' };
+const segs = Astro.url.pathname.split('/').filter(Boolean);
+const pretty = (x: string) => crumbNames[x] ?? serviceGroups.find((g) => g.slug === x)?.title ?? x.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase());
+
+const graph: Record<string, unknown>[] = [
+  {
+    '@type': ['ProfessionalService', 'Organization'],
+    '@id': orgId,
+    name: 'Luminary Marketing Agency',
+    url: `${origin}/`,
+    logo: { '@type': 'ImageObject', url: `${origin}/images/lm-logo.png` },
+    image: ogImage,
+    description: site.description,
+    telephone: site.phone,
+    email: site.email,
+    sameAs: [site.instagramUrl],
+    areaServed: { '@type': 'Country', name: 'United States' },
+    founder: { '@type': 'Person', name: 'Brittany Garabedian', jobTitle: 'Founder' },
+    knowsAbout: ['Medical aesthetics marketing', 'Social media marketing', 'Paid advertising', 'Local SEO', 'Website design'],
+  },
+  { '@type': 'WebSite', '@id': `${origin}/#website`, url: `${origin}/`, name: 'Luminary Marketing Agency', publisher: { '@id': orgId }, inLanguage: 'en-US' },
+  { '@type': 'WebPage', '@id': `${canonical}#webpage`, url: canonical, name: title, description, isPartOf: { '@id': `${origin}/#website` }, about: { '@id': orgId }, primaryImageOfPage: { '@type': 'ImageObject', url: ogImage }, inLanguage: 'en-US' },
+];
+if (segs.length) {
+  graph.push({
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
+      ...segs.map((seg, i) => ({ '@type': 'ListItem', position: i + 2, name: pretty(seg), item: new URL('/' + segs.slice(0, i + 1).join('/') + '/', origin).href })),
+    ],
+  });
+}
+const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
 ---
 <!doctype html>
 <html lang="en">
@@ -24,8 +64,24 @@ const { title = `${site.name} | Marketing for aesthetic & medical practices`, de
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Luminary Marketing Agency" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
     <title>{title}</title>
+    <script type="application/ld+json" is:inline set:html={jsonLd} />
     <noscript><style>[data-reveal]{opacity:1!important;transform:none!important}.img-round[data-reveal] img{scale:1!important;clip-path:none!important}#page-loader{display:none!important}html{overflow:auto!important}</style></noscript>
     <script is:inline>try{if(sessionStorage.getItem('lm-loaded'))document.documentElement.classList.add('no-loader')}catch(e){}</script>
   </head>

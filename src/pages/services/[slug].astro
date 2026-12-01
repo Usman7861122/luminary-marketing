@@ -11,13 +11,15 @@ const { i } = Astro.props;
 const g = serviceGroups[i];
 const d = serviceDetails[slug as string];
 const others = serviceGroups.map((x, k) => ({ ...x, short: serviceShort[k] })).filter((x) => x.slug !== slug);
+// Keep meta descriptions under ~155 characters so Google does not cut them off.
+const clip = (t: string, n = 155) => (t.length <= n ? t : t.slice(0, n - 1).replace(/\s+\S*$/, '') + '…');
 ---
 <PageLayout
   title={`${g.title} | Luminary Marketing`}
   heading={g.title}
   eyebrow={`Services ${g.n}`}
   lede={d.lede}
-  description={`${d.lede} ${g.text}`}
+  description={clip(`${d.lede} ${g.text}`)}
   image={d.hero}
   imageAlt=""
   position={d.hpos}

@@ -4,8 +4,12 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  site: 'https://example.com',
+  site: 'https://www.luminarymarketingagency.com',
   redirects: { '/home-2': '/' },
-  integrations: [react(), sitemap()],
+  integrations: [
+    react(),
+    // Keep unfinished and placeholder pages out of the sitemap (they are also noindex).
+    sitemap({ filter: (page) => !/\/(work|blog|404)(\/|$)/.test(new URL(page).pathname) }),
+  ],
   vite: { plugins: [tailwindcss()] },
 });

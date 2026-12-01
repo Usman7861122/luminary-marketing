@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Page not found | Luminary Marketing" description="This page could not be found." noindex>
+  <section class="container-lux flex min-h-[80svh] flex-col justify-center py-40" aria-labelledby="nf-title">
+    <p class="eyebrow">Error 404</p>
+    <h1 id="nf-title" class="h-display mt-6 max-w-3xl text-5xl md:text-7xl">This page <span class="text-gold-shine font-medium">could not be found.</span></h1>
+    <p class="lead mt-6 max-w-xl">The link may be old or mistyped. Try one of these instead.</p>
+    <div class="mt-10 flex flex-wrap items-center gap-6">
+      <a href="/" class="btn-lux inline-flex">Go to home</a>
+      <a href="/services" class="link-lux">Our services</a>
+      <a href="/contact" class="link-lux">Contact</a>
+    </div>
+  </section>
+</BaseLayout>
