@@ -230,3 +230,8 @@ html.is-loaded .hero-zoom, html.no-loader .hero-zoom { scale: 1.04; animation: h
 @keyframes hd-logo { from { clip-path: inset(0 100% 0 0); opacity: .3; } to { clip-path: inset(0 0 0 0); opacity: 1; } }
 html:not(.no-loader) .logo-hover { animation-delay: 2.6s; }
 @media (prefers-reduced-motion: reduce) { .logo-hover { animation: none; } }
+
+/* Thank-you pop-up */
+.thanks-card { animation: thanks-in .5s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes thanks-in { from { opacity: 0; transform: translateY(14px) scale(.97); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .thanks-card { animation: none; } }

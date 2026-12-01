@@ -8,6 +8,8 @@ export const site = {
   email: 'info@luminarymarketingagency.com',
   instagram: 'luminarymarketingnewjersey',
   instagramUrl: 'https://www.instagram.com/luminarymarketingnewjersey/',
+  // Lambda Function URL that emails the contact form. Paste it here after creating the function.
+  contactEndpoint: '',
   nav: [
     { label: 'Home', href: '/' },
     { label: 'About', href: '/about' },
