@@ -5,11 +5,10 @@ import HeroHeadline from '../react/HeroHeadline';
   <div class="absolute inset-0 -z-20 bg-obsidian"></div>
   <video
     class="hero-video absolute inset-0 -z-20 h-full w-full object-cover object-[36%_30%] brightness-[.85] contrast-[1.05] saturate-[.95] md:left-[26%] md:w-[74%] md:object-[30%_30%] md:[mask-image:linear-gradient(to_right,transparent,#000_30%)]"
-    src="/images/home-2.mp4"
+    data-src="/images/home-2.mp4"
     poster="/images/home-2-poster.webp"
-    width="1920" height="1080"
-    autoplay muted loop playsinline preload="auto"
-    aria-label="Brittney of Luminary Marketing walking through a sunny city street"
+    width="1280" height="720"
+    muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"
   ></video>
   <!-- left-to-right shade keeps the headline readable and the right side open for her -->
   <div class="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgb(10_10_11/.97)_0%,rgb(10_10_11/.9)_32%,rgb(10_10_11/.4)_60%,rgb(10_10_11/.06)_100%)] max-md:bg-[linear-gradient(180deg,rgb(10_10_11/.35)_0%,rgb(10_10_11/.1)_22%,rgb(10_10_11/.82)_52%,rgb(10_10_11/.98)_72%)]"></div>
@@ -34,8 +33,11 @@ import HeroHeadline from '../react/HeroHeadline';
 </section>
 <script>
   const v = document.querySelector<HTMLVideoElement>('.hero-video');
-  if (v) {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) v.pause();
-    else v.play().catch(() => {});
+  // The poster shows first. The video loads after the page is ready, and only when motion is welcome.
+  const conn = (navigator as any).connection;
+  const saveData = !!(conn && (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '')));
+  if (v && v.dataset.src && !matchMedia('(prefers-reduced-motion: reduce)').matches && !saveData) {
+    const start = () => { v.src = v.dataset.src!; v.play().catch(() => {}); };
+    if (document.readyState === 'complete') start(); else window.addEventListener('load', start, { once: true });
   }
 </script>

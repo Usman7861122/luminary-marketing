@@ -1,17 +1,24 @@
 ---
+import { specialties } from '../../data/specialties';
 import { site } from '../../data/site';
 import { legalLinks } from '../../data/legal';
 ---
 <footer class="border-t border-ivory/[0.08] bg-obsidian">
   <div class="container-lux grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_1fr]">
     <div>
-      <img src="/images/lm-logo.png" alt={site.name} width="900" height="572" class="logo-hover h-24 w-auto" loading="lazy" />
-      <p class="mt-4 max-w-xs text-sm leading-7 text-ivory/55">Social media, content, ads and websites for aesthetic and medical practices.</p>
+      <img src="/images/lm-logo.webp" alt={site.name} width="700" height="445" class="logo-hover h-24 w-auto" loading="lazy" />
+      <p class="mt-4 max-w-xs text-sm leading-7 text-ivory/70">Social media, content, ads and websites for aesthetic and medical practices.</p>
     </div>
     <nav aria-label="Footer">
       <p class="eyebrow mb-5">Explore</p>
       <ul class="space-y-3 text-sm text-ivory/75">
         {site.nav.map((n) => <li><a href={n.href} class="foot-link transition-colors hover:text-champagne-soft">{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <nav aria-label="Specialties">
+      <p class="eyebrow mb-5">Specialties</p>
+      <ul class="space-y-3 text-sm text-ivory/75">
+        {specialties.map((x) => <li><a href={`/${x.slug}/`} class="foot-link transition-colors hover:text-champagne-soft">{x.short}</a></li>)}
       </ul>
     </nav>
     <div>
@@ -24,7 +31,7 @@ import { legalLinks } from '../../data/legal';
     </div>
   </div>
   <div class="border-t border-ivory/[0.06]">
-    <div class="container-lux flex flex-col gap-4 py-6 text-xs text-ivory/45 md:flex-row md:items-center md:justify-between">
+    <div class="container-lux flex flex-col gap-4 py-6 text-xs text-ivory/65 md:flex-row md:items-center md:justify-between">
       <p>© {new Date().getFullYear()} All Rights Reserved by {site.name} Agency.</p>
       <ul class="flex flex-wrap items-center gap-x-5 gap-y-2" aria-label="Legal">
         {legalLinks.map((l) => <li><a href={l.href} class="transition-colors hover:text-ivory/80">{l.label}</a></li>)}

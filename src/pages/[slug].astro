@@ -1,0 +1,111 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import { specialties } from '../data/specialties';
+
+export function getStaticPaths() {
+  return specialties.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+const { s } = Astro.props;
+const others = specialties.filter((x) => x.slug !== s.slug);
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: s.faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+};
+---
+<PageLayout
+  title={`${s.title} | Luminary Marketing`}
+  heading={s.heading}
+  eyebrow={s.eyebrow}
+  lede={s.lede}
+  description={s.description}
+  image={s.image}
+  imageAlt=""
+  position={s.position}
+>
+  <section class="container-lux py-24 md:py-32" aria-labelledby="sp-intro">
+    <div class="max-w-3xl" data-reveal>
+      <p class="eyebrow">Overview</p>
+      <h2 id="sp-intro" class="h-display mt-6 text-4xl md:text-5xl">Built for <span class="text-gold-shine font-medium">your practice.</span></h2>
+      <div class="mt-8 space-y-5 text-[1.02rem] leading-8 text-ivory/70">
+        {s.intro.map((t) => <p>{t}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-light" aria-labelledby="sp-prob">
+    <div class="container-lux py-24 md:py-32">
+      <div class="mb-12 max-w-2xl" data-reveal>
+        <p class="eyebrow">Common problems</p>
+        <h2 id="sp-prob" class="h-display mt-6 text-4xl md:text-5xl">{s.problemsTitle}</h2>
+      </div>
+      <ul class="grid grid-cols-1 gap-4 md:grid-cols-3 lg:gap-5">
+        {s.problems.map(([t, x], k) => (
+          <li class="rounded-[14px] border border-ink/10 bg-ivory p-8" data-reveal style={`--d:${k * 0.08}s`}>
+            <span class="block h-px w-10 bg-gold-deep"></span>
+            <h3 class="mt-6 font-display text-[1.3rem] font-normal leading-snug text-ink">{t}</h3>
+            <p class="mt-3 text-[0.95rem] leading-7 text-ink/70">{x}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="container-lux py-24 md:py-32" aria-labelledby="sp-do">
+    <div class="mb-12 max-w-2xl" data-reveal>
+      <p class="eyebrow">What we do</p>
+      <h2 id="sp-do" class="h-display mt-6 text-4xl md:text-5xl">{s.doTitle}</h2>
+    </div>
+    <ul class="grid grid-cols-1 gap-px overflow-hidden rounded-[14px] border border-ivory/10 bg-ivory/10 sm:grid-cols-2 lg:grid-cols-3">
+      {s.does.map(([t, x]) => (
+        <li class="bg-obsidian p-8">
+          <h3 class="font-display text-[1.3rem] font-normal text-ivory">{t}</h3>
+          <p class="mt-3 text-[0.95rem] leading-7 text-ivory/70">{x}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="border-y border-ivory/10 bg-graphite/40" aria-labelledby="sp-ex">
+    <div class="container-lux max-w-3xl py-24 md:py-28" data-reveal>
+      <p class="eyebrow">Example</p>
+      <h2 id="sp-ex" class="h-display mt-6 text-3xl md:text-4xl">{s.example.title}</h2>
+      <div class="mt-8 space-y-5 text-[1.02rem] leading-8 text-ivory/70">
+        {s.example.text.map((t) => <p>{t}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="container-lux py-24 md:py-32" aria-labelledby="sp-faq">
+    <div class="grid grid-cols-1 gap-12 lg:grid-cols-12">
+      <div class="lg:col-span-4" data-reveal>
+        <p class="eyebrow">Questions</p>
+        <h2 id="sp-faq" class="h-display mt-6 text-4xl md:text-5xl">Good to know.</h2>
+      </div>
+      <div class="space-y-3 lg:col-span-8">
+        {s.faqs.map(([q, a]) => (
+          <details class="rounded-[14px] border border-ivory/10 p-6">
+            <summary class="cursor-pointer font-display text-xl text-ivory">{q}</summary>
+            <p class="mt-3 leading-7 text-ivory/70">{a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-ivory/10 bg-graphite/40">
+    <div class="container-lux py-20 text-center md:py-24">
+      <h2 class="h-display text-3xl md:text-4xl">Ready when you are.</h2>
+      <p class="lead mx-auto mt-5 max-w-xl">One short call. We listen first, then share a clear plan.</p>
+      <div class="mt-9 flex flex-wrap items-center justify-center gap-6">
+        <a href="/contact/" class="btn-lux inline-flex">{s.cta}</a>
+        <a href="/services/" class="link-lux">See all services</a>
+      </div>
+      <p class="mt-12 text-sm text-ivory/65">Also see:
+        {others.map((o, i) => (<>{i > 0 && ' · '}<a class="underline underline-offset-4 hover:text-champagne-soft" href={`/${o.slug}/`}>{o.short}</a></>))}
+      </p>
+    </div>
+  </section>
+
+  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+</PageLayout>

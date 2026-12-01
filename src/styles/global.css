@@ -13,7 +13,7 @@
   --color-mist: #9a958c;
   --color-charcoal: #232224;
   --color-ink: #16130e;
-  --color-gold-deep: #8f6b2c;
+  --color-gold-deep: #7a5a22;
 
   --radius-img: 14px;
 }
@@ -216,7 +216,7 @@ html.is-loaded .hero-zoom, html.no-loader .hero-zoom { scale: 1.04; animation: h
 #page-loader .pl-logo img { width: 100%; height: auto; display: block; clip-path: inset(0 100% 0 0); filter: blur(6px); opacity: .2; animation: pl-wipe 1.3s cubic-bezier(.65,0,.25,1) .25s forwards; }
 #page-loader .pl-shine {
   position: absolute; inset: 0; pointer-events: none;
-  -webkit-mask: url(/images/lm-logo.png) center / contain no-repeat; mask: url(/images/lm-logo.png) center / contain no-repeat;
+  -webkit-mask: url(/images/lm-logo.webp) center / contain no-repeat; mask: url(/images/lm-logo.webp) center / contain no-repeat;
   background: linear-gradient(100deg, transparent 35%, #f6e6c0 47%, #d9b97a 52%, transparent 65%) -150% 0 / 220% 100% no-repeat;
   animation: pl-sweep 1.2s cubic-bezier(.5,0,.2,1) 1.3s both;
 }
