@@ -3,6 +3,7 @@ import { site } from '../../data/site';
 
 const field =
   'w-full rounded-[12px] border border-ivory/15 bg-obsidian/60 px-5 py-4 text-[0.95rem] font-light text-ivory placeholder:text-ivory/40 transition-colors focus:border-champagne focus:outline-none';
+const selectArrow = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d9b97a' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E\")";
 const label = 'mb-2 block text-[0.68rem] uppercase tracking-[0.22em] text-ivory/60';
 
 export default function ContactForm() {
@@ -80,7 +81,7 @@ export default function ContactForm() {
           <div><label className={label} htmlFor="phone">Phone</label><input id="phone" name="phone" type="tel" maxLength={40} autoComplete="tel" className={field} placeholder="(555) 000-0000" /></div>
           <div>
             <label className={label} htmlFor="type">Practice type</label>
-            <select id="type" name="type" className={field} defaultValue="">
+            <select id="type" name="type" className={`${field} appearance-none bg-no-repeat pr-12`} style={{ backgroundImage: selectArrow, backgroundPosition: 'right 1.4rem center', backgroundSize: '0.9rem' }} defaultValue="">
               <option value="" disabled>Select one</option>
               <option>Plastic surgery</option><option>Med spa</option><option>Dermatology</option><option>Dental</option><option>Other</option>
             </select>
