@@ -12,7 +12,7 @@ export default defineConfig({
     react(),
     imgSize(),
     // Keep unfinished and placeholder pages out of the sitemap (they are also noindex).
-    sitemap({ lastmod: new Date(), filter: (page) => !/\/(work|blog|404)(\/|$)/.test(new URL(page).pathname) }),
+    sitemap({ lastmod: new Date(), filter: (page) => !/\/(work|blog|404|connect)(\/|$)/.test(new URL(page).pathname) }),
   ],
   vite: { plugins: [tailwindcss()] },
 });

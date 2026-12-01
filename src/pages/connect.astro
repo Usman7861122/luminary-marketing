@@ -1,0 +1,166 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactForm from '../components/react/ContactForm';
+import { site } from '../data/site';
+
+const ic = {
+  save: 'M12 4v10m0 0-4-4m4 4 4-4M5 19h14',
+  calendar: 'M4 7h16v13H4zM4 11h16M8 3v4m8-4v4',
+  globe: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm-9 9h18M12 3c2.5 2.6 3.6 5.6 3.6 9s-1.100 6.400-3.600 9c-2.500-2.600-3.600-5.600-3.600-9S9.500 5.600 12 3Z',
+  grid: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
+  folder: 'M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z',
+  insta: 'M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4Zm5 5.500a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7Zm5.200-1.700h.01',
+  mail: 'M3 6h18v12H3zM3 7l9 7 9-7',
+  phone: 'M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z',
+  chat: 'M4 5h16v11H9l-5 4Z',
+};
+
+const links = [
+  { key: 'save_contact', label: 'Save my contact', note: 'Add Brittany to your phone', href: '/brittany-garabedian.vcf', icon: ic.save, primary: true, download: true },
+  { key: 'schedule_call', label: 'Schedule a call', note: 'Pick a time that suits you', href: site.scheduleUrl || '/contact/', icon: ic.calendar, external: false },
+  { key: 'website', label: 'Visit our website', note: 'luminarymarketingagency.com', href: '/', icon: ic.globe },
+  { key: 'services', label: 'Our services', note: 'Strategy, content, ads and more', href: '/services/', icon: ic.grid },
+  ...(site.showPortfolioOnCard ? [{ key: 'portfolio', label: 'View our portfolio', note: 'Recent work', href: '#', icon: ic.folder }] : []),
+  { key: 'instagram', label: 'Follow us on Instagram', note: `@${site.instagram}`, href: site.instagramUrl, icon: ic.insta, external: true },
+  { key: 'email', label: 'Email me', note: 'Send a direct email', href: `mailto:${site.cardEmail}`, icon: ic.mail },
+];
+const phoneDigits = site.phoneHref.replace('tel:', '');
+---
+<BaseLayout
+  bare
+  noindex
+  title="Business Inquiry | Luminary Marketing"
+  description="Connect with Brittany Garabedian, Founder of Luminary Marketing Agency. Save her contact, book a call or send a business inquiry."
+  image="/images/og-default.jpg"
+>
+  <div class="card-page">
+    <div class="card-wrap">
+      <header class="card-head">
+        <img src="/images/lm-logo.webp" alt="Luminary Marketing Agency" width="700" height="445" class="card-logo" />
+
+        <div class="arch" aria-hidden="false">
+          <img src="/images/brittany-card.webp" alt="Brittany Garabedian, Founder of Luminary Marketing Agency" width="720" height="900" fetchpriority="high" />
+        </div>
+
+        <h1 class="card-name">Brittany Garabedian</h1>
+        <p class="card-role">Founder · Luminary Marketing Agency</p>
+        <span class="hair" aria-hidden="true"></span>
+        <p class="card-years">19+ years in the medical industry</p>
+        <p class="card-focus">Marketing. Sales. Practice growth.</p>
+        <p class="card-blurb">A full-service marketing, sales and practice growth partner for plastic surgery, medical aesthetics and wellness.</p>
+      </header>
+
+      <nav class="card-links" aria-label="Connect with Brittany">
+        {links.map((l) => (
+          <a
+            href={l.href}
+            class={`card-btn ${l.primary ? 'is-primary' : ''}`}
+            data-track={l.key}
+            download={l.download ? 'Brittany-Garabedian.vcf' : undefined}
+            target={l.external ? '_blank' : undefined}
+            rel={l.external ? 'noopener' : undefined}
+          >
+            <span class="card-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={l.icon} /></svg></span>
+            <span class="card-tx"><span class="card-lb">{l.label}</span><span class="card-nt">{l.note}</span></span>
+            <svg class="card-ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5" /></svg>
+          </a>
+        ))}
+        <div class="card-split">
+          <a href={site.phoneHref} class="card-btn" data-track="call"><span class="card-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={ic.phone} /></svg></span><span class="card-tx"><span class="card-lb">Call me</span><span class="card-nt">Tap to call</span></span></a>
+          <a href={`sms:${phoneDigits}`} class="card-btn" data-track="text"><span class="card-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={ic.chat} /></svg></span><span class="card-tx"><span class="card-lb">Text me</span><span class="card-nt">Tap to text</span></span></a>
+        </div>
+      </nav>
+
+      <section class="card-form" aria-labelledby="inq-title">
+        <p class="card-eyebrow">Work with us</p>
+        <h2 id="inq-title" class="card-h2">Business inquiry</h2>
+        <p class="card-sub">Tell us about your practice. We reply within one business day.</p>
+        <ContactForm client:load />
+      </section>
+
+      <footer class="card-foot">
+        <span class="hair" aria-hidden="true"></span>
+        <p>Plastic surgery · Medical aesthetics · Wellness</p>
+        <p class="card-foot-2">More than a marketing agency. An extension of your practice.</p>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('click', (e) => {
+      const a = (e.target as Element).closest('[data-track]');
+      if (!a) return;
+      const button = a.getAttribute('data-track');
+      const w = window as any;
+      w.dataLayer = w.dataLayer || [];
+      w.dataLayer.push({ event: 'connect_click', button });
+      if (typeof w.gtag === 'function') w.gtag('event', 'connect_click', { button });
+    });
+  </script>
+</BaseLayout>
+
+<style is:global>
+  .card-page {
+    --silver: #c9cdd3; --silver-soft: #eceef1; --line: rgb(201 205 211 / 0.22);
+    min-height: 100dvh; padding: clamp(2rem, 6vw, 3.5rem) 1.25rem 3rem;
+    background:
+      radial-gradient(60rem 28rem at 50% -8%, rgb(201 205 211 / 0.10), transparent 62%),
+      var(--color-obsidian);
+  }
+  .card-wrap { max-width: 27rem; margin-inline: auto; }
+  .card-head { text-align: center; }
+  .card-logo { height: 3.25rem; width: auto; margin: 0 auto 2rem; opacity: .95; }
+
+  /* Arched portrait with a thin silver outline and an offset second line */
+  .arch { position: relative; width: 12.5rem; margin: 0 auto 1.75rem; }
+  .arch::before { content: ''; position: absolute; inset: -.55rem; border: 1px solid var(--line); border-radius: 999px 999px 1.1rem 1.1rem; }
+  .arch img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 12%; display: block;
+    border-radius: 999px 999px .8rem .8rem; border: 1px solid var(--silver); }
+
+  .card-name { font-family: var(--font-display); font-weight: 300; font-size: clamp(2rem, 8.5vw, 2.5rem); letter-spacing: -.03em; line-height: 1.05; color: #fff; }
+  .card-role { margin-top: .85rem; font: 500 .68rem/1.5 var(--font-sans); letter-spacing: .28em; text-transform: uppercase; color: var(--silver); }
+  .hair { display: block; width: 3rem; height: 1px; background: var(--silver); opacity: .6; margin: 1.5rem auto; }
+  .card-years { font-family: var(--font-display); font-size: 1.05rem; color: var(--silver-soft); }
+  .card-focus { margin-top: .4rem; font-size: .8rem; letter-spacing: .18em; text-transform: uppercase; color: rgb(244 239 230 / .72); }
+  .card-blurb { margin: 1.1rem auto 0; max-width: 23rem; font-size: .92rem; line-height: 1.8; color: rgb(244 239 230 / .72); }
+
+  .card-links { margin-top: 2.25rem; display: grid; gap: .7rem; }
+  .card-btn { display: flex; align-items: center; gap: 1rem; min-height: 3.75rem; padding: .8rem 1.1rem; border: 1px solid var(--line); border-radius: 14px;
+    background: linear-gradient(180deg, rgb(255 255 255 / .04), rgb(255 255 255 / .015)); color: #fff; text-decoration: none;
+    transition: border-color .3s, background .3s, transform .3s; -webkit-tap-highlight-color: transparent; }
+  .card-btn:hover, .card-btn:focus-visible { border-color: var(--silver); background: rgb(255 255 255 / .07); transform: translateY(-1px); }
+  .card-btn:active { transform: scale(.99); }
+  .card-ic { display: grid; place-items: center; flex: none; width: 2.5rem; height: 2.5rem; border: 1px solid var(--line); border-radius: 50%; color: var(--silver); }
+  .card-ic svg { width: 1.15rem; height: 1.15rem; }
+  .card-tx { display: grid; gap: .15rem; min-width: 0; text-align: left; flex: 1; }
+  .card-lb { font: 500 .95rem/1.25 var(--font-sans); letter-spacing: .01em; }
+  .card-nt { font-size: .74rem; color: rgb(244 239 230 / .62); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .card-ar { width: 1.1rem; height: 1.1rem; flex: none; color: var(--silver); opacity: .7; transition: transform .3s, opacity .3s; }
+  .card-btn:hover .card-ar { transform: translateX(3px); opacity: 1; }
+
+  .card-btn.is-primary { background: linear-gradient(180deg, #f2f3f5, #c9cdd3); border-color: #fff; color: #0a0a0b; }
+  .card-btn.is-primary .card-ic { border-color: rgb(10 10 11 / .3); color: #0a0a0b; }
+  .card-btn.is-primary .card-nt { color: rgb(10 10 11 / .72); }
+  .card-btn.is-primary .card-ar { color: #0a0a0b; }
+  .card-btn.is-primary:hover { background: linear-gradient(180deg, #fff, #d8dbe0); }
+
+  .card-split { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
+  .card-split .card-btn { padding-inline: .85rem; gap: .7rem; }
+  .card-split .card-nt { font-size: .68rem; }
+
+  .card-form { margin-top: 3rem; padding: 1.6rem 1.25rem 1.75rem; border: 1px solid var(--line); border-radius: 18px; background: rgb(255 255 255 / .02); }
+  .card-eyebrow { font: 500 .68rem/1 var(--font-sans); letter-spacing: .3em; text-transform: uppercase; color: var(--silver); }
+  .card-h2 { margin-top: .9rem; font-family: var(--font-display); font-weight: 300; font-size: 1.8rem; letter-spacing: -.02em; color: #fff; }
+  .card-sub { margin: .6rem 0 1.5rem; font-size: .9rem; line-height: 1.7; color: rgb(244 239 230 / .72); }
+
+  .card-foot { margin-top: 2.5rem; text-align: center; font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: rgb(244 239 230 / .62); }
+  .card-foot-2 { margin-top: .8rem; font-size: .85rem; letter-spacing: .01em; text-transform: none; font-family: var(--font-display); color: rgb(244 239 230 / .72); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .card-head > *, .card-links > *, .card-form { animation: cardIn .8s cubic-bezier(.2,.7,.2,1) both; }
+    .card-head > :nth-child(2) { animation-delay: .08s } .card-head > :nth-child(n+3) { animation-delay: .18s }
+    .card-links > :nth-child(1) { animation-delay: .3s } .card-links > :nth-child(2) { animation-delay: .36s } .card-links > :nth-child(3) { animation-delay: .42s }
+    .card-links > :nth-child(n+4) { animation-delay: .48s }
+    @keyframes cardIn { from { opacity: 0; transform: translateY(14px) } to { opacity: 1; transform: none } }
+  }
+</style>

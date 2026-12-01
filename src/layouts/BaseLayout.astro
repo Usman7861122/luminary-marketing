@@ -11,8 +11,8 @@ import CookieBanner from '../components/react/CookieBanner';
 import { site } from '../data/site';
 import { serviceGroups } from '../data/services';
 
-interface Props { title?: string; description?: string; image?: string; noindex?: boolean; }
-const { title = 'Luminary Marketing Agency | Medical Aesthetics Marketing', description = site.description, image = '/images/og-default.jpg', noindex = false } = Astro.props;
+interface Props { title?: string; description?: string; image?: string; noindex?: boolean; bare?: boolean; }
+const { title = 'Luminary Marketing Agency | Medical Aesthetics Marketing', description = site.description, image = '/images/og-default.jpg', noindex = false, bare = false } = Astro.props;
 
 const origin = (Astro.site ?? new URL('https://www.luminarymarketingagency.com')).origin;
 const canonical = new URL(Astro.url.pathname, origin).href;
@@ -54,7 +54,7 @@ if (segs.length) {
 const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" class={bare ? 'no-loader' : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -88,13 +88,13 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
   </head>
   <body>
     <a href="#main" class="skip-link">Skip to main content</a>
-    <div id="page-loader" aria-hidden="true">
+    {!bare && <div id="page-loader" aria-hidden="true">
       <div class="pl-inner"><div class="pl-logo"><img src="/images/lm-logo.webp" alt="" width="700" height="445" /><span class="pl-shine"></span></div><div class="pl-bar"><span></span></div></div>
-    </div>
+    </div>}
     <div id="scroll-progress" aria-hidden="true"></div>
-    <Header />
+    {!bare && <Header />}
     <main id="main" tabindex="-1"><slot /></main>
-    <Footer />
+    {!bare && <Footer />}
     <CookieBanner client:load />
     <script>
       const root = document.documentElement;
