@@ -5,14 +5,14 @@ export const site = {
     'Luminary Marketing Agency builds social media, content, ads and websites for aesthetic and medical practices that want a premium digital presence that converts.',
   phone: '+1 (201) 970-9070',
   phoneHref: 'tel:+12019709070',
-  email: 'info@luminarymarketingagency.com',
+  email: 'brittany@luminarymarketingagency.com',
   instagram: 'luminarymarketingnewjersey',
   instagramUrl: 'https://www.instagram.com/luminarymarketingnewjersey/',
   // Lambda Function URL that emails the contact form. Paste it here after creating the function.
   contactEndpoint: 'https://yacejnodave6obgrmt22cquabq0rhcta.lambda-url.ap-southeast-1.on.aws/',
   // Digital business card (/connect/). Paste Brittany's booking link here (Calendly, Google Calendar...). Empty = the button goes to the contact page.
   scheduleUrl: '#',
-  cardEmail: 'Brittany@luminarymarketingagency.com',
+  cardEmail: 'brittany@luminarymarketingagency.com',
   showPortfolioOnCard: true,
   nav: [
     { label: 'Home', href: '/' },

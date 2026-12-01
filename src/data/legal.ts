@@ -2,7 +2,7 @@
 // Bodies may contain simple HTML (links, lists). They are static and trusted.
 
 export const legalUpdated = 'November 24, 2026';
-const email = 'info@luminarymarketingagency.com';
+const email = 'brittany@luminarymarketingagency.com';
 const mail = `<a href="mailto:${email}">${email}</a>`;
 
 export interface LegalSection { id: string; title: string; body: string[] }

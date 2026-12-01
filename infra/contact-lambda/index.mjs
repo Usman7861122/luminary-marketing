@@ -3,7 +3,7 @@
 //
 // Environment variables (set in the Lambda console):
 //   TO_EMAIL         where enquiries go            e.g. Brittany@luminarymarketingagency.com
-//   FROM_EMAIL       a verified SES sender         e.g. info@luminarymarketingagency.com
+//   FROM_EMAIL       a verified SES sender         e.g. noreply@ironhealthsolutions.com
 //   ALLOWED_ORIGINS  comma-separated site origins  e.g. https://www.luminarymarketingagency.com,https://luminarymarketingagency.com
 
 const MIN_FILL_MS = 3000; // humans need more than 3 seconds to fill the form
