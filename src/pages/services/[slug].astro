@@ -2,6 +2,7 @@
 import PageLayout from '../../layouts/PageLayout.astro';
 import { serviceGroups, serviceShort } from '../../data/services';
 import { serviceDetails } from '../../data/serviceDetails';
+import { serviceSeo } from '../../data/seo';
 
 export function getStaticPaths() {
   return serviceGroups.map((g, i) => ({ params: { slug: g.slug }, props: { i } }));
@@ -15,11 +16,11 @@ const others = serviceGroups.map((x, k) => ({ ...x, short: serviceShort[k] })).f
 const clip = (t: string, n = 155) => (t.length <= n ? t : t.slice(0, n - 1).replace(/\s+\S*$/, '') + '…');
 ---
 <PageLayout
-  title={`${g.title} | Luminary Marketing`}
+  title={`${serviceSeo[g.slug]?.title ?? g.title} | Luminary Marketing`}
   heading={g.title}
   eyebrow={`Services ${g.n}`}
   lede={d.lede}
-  description={clip(`${d.lede} ${g.text}`)}
+  description={serviceSeo[g.slug]?.description ?? clip(`${d.lede} ${g.text}`)}
   image={d.hero}
   imageAlt=""
   position={d.hpos}
@@ -34,8 +35,8 @@ const clip = (t: string, n = 155) => (t.length <= n ? t : t.slice(0, n - 1).repl
           {d.intro.map((t) => <p>{t}</p>)}
         </div>
         <div class="mt-10 flex flex-wrap items-center gap-6">
-          <a href="/contact" class="btn-lux inline-flex">Book a strategy call</a>
-          <a href="/services" class="link-lux">All services</a>
+          <a href="/contact/" class="btn-lux inline-flex">Book a strategy call</a>
+          <a href="/services/" class="link-lux">All services</a>
         </div>
       </div>
       <div class="lg:col-span-6" data-reveal="right" style="--d:.12s">
@@ -145,7 +146,7 @@ const clip = (t: string, n = 155) => (t.length <= n ? t : t.slice(0, n - 1).repl
           <div class="mt-10 rounded-[14px] border border-ivory/10 p-7">
             <p class="font-display text-xl font-light leading-snug text-ivory">Not sure where to start?</p>
             <p class="mt-2 text-[0.9rem] leading-6 text-ivory/60">Tell us about your practice and we will point you to the right next step.</p>
-            <a href="/contact" class="btn-lux btn-lux--sm mt-6 inline-flex">Book a strategy call</a>
+            <a href="/contact/" class="btn-lux btn-lux--sm mt-6 inline-flex">Book a strategy call</a>
           </div>
         </div>
         <div class="min-w-0 lg:col-span-8" data-reveal="right">
@@ -167,7 +168,7 @@ const clip = (t: string, n = 155) => (t.length <= n ? t : t.slice(0, n - 1).repl
   <section class="container-lux py-24 md:py-32" aria-labelledby="oth-title">
     <div class="mb-12 flex items-end justify-between gap-6" data-reveal>
       <h2 id="oth-title" class="h-display text-3xl md:text-5xl">Other <span class="text-gold-shine font-medium">services.</span></h2>
-      <a href="/services" class="link-lux hidden sm:inline-block">View all services</a>
+      <a href="/services/" class="link-lux hidden sm:inline-block">View all services</a>
     </div>
     <ul class="grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-5">
       {others.map((o) => (
@@ -184,7 +185,7 @@ const clip = (t: string, n = 155) => (t.length <= n ? t : t.slice(0, n - 1).repl
         </li>
       ))}
       <li data-reveal>
-        <a href="/services" class="group flex aspect-[4/5] flex-col justify-between rounded-[14px] border border-champagne/30 bg-ivory/[.03] p-6 transition-colors duration-500 hover:border-champagne hover:bg-champagne/[.07] md:p-7">
+        <a href="/services/" class="group flex aspect-[4/5] flex-col justify-between rounded-[14px] border border-champagne/30 bg-ivory/[.03] p-6 transition-colors duration-500 hover:border-champagne hover:bg-champagne/[.07] md:p-7">
           <span class="font-display text-xs tracking-[0.3em] text-champagne">All</span>
           <span>
             <span class="block font-display text-xl font-light leading-snug text-ivory md:text-2xl">See every service in detail</span>
@@ -199,7 +200,7 @@ const clip = (t: string, n = 155) => (t.length <= n ? t : t.slice(0, n - 1).repl
 
   <section class="container-lux pb-28 text-center md:pb-36">
     <h2 class="h-display mx-auto max-w-3xl text-4xl md:text-5xl" data-reveal>Ready to turn attention into <span class="text-gold-shine font-medium">booked consultations?</span></h2>
-    <a href="/contact" class="btn-lux mt-10 inline-flex">Book a strategy call</a>
+    <a href="/contact/" class="btn-lux mt-10 inline-flex">Book a strategy call</a>
   </section>
 </PageLayout>
 

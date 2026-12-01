@@ -11,7 +11,7 @@ const megaLinks = serviceGroups.map((g, i) => ({ n: g.n, title: serviceShort[i],
     </a>
 
     <nav aria-label="Main" class="hidden items-center gap-10 lg:flex">
-      {site.nav.map((n) => n.href === '/services' ? (
+      {site.nav.map((n) => n.href === '/services/' ? (
         <div class="has-mega">
           <a href={n.href} class="nav-link inline-flex items-center gap-2" aria-haspopup="true">
             {n.label}
@@ -39,8 +39,8 @@ const megaLinks = serviceGroups.map((g, i) => ({ n: g.n, title: serviceShort[i],
                   <p class="mt-3 text-[0.82rem] leading-6 text-ivory/55">19 years in medical aesthetics, sales and practice leadership.</p>
                 </div>
                 <div class="mt-8 flex flex-col items-start gap-4">
-                  <a href="/services" class="link-lux">View all services</a>
-                  <a href="/contact" class="btn-lux btn-lux--sm">Book a strategy call</a>
+                  <a href="/services/" class="link-lux">View all services</a>
+                  <a href="/contact/" class="btn-lux btn-lux--sm">Book a strategy call</a>
                 </div>
               </aside>
             </div>
@@ -50,7 +50,7 @@ const megaLinks = serviceGroups.map((g, i) => ({ n: g.n, title: serviceShort[i],
     </nav>
 
     <div class="flex items-center gap-4">
-      <a href="/contact" class="btn-lux btn-lux--sm hidden sm:inline-flex">Book a call</a>
+      <a href="/contact/" class="btn-lux btn-lux--sm hidden sm:inline-flex">Book a call</a>
       <MobileMenu client:media="(max-width: 1023px)" nav={site.nav} services={megaLinks.map((m) => ({ label: m.title, href: m.href }))} />
     </div>
   </div>

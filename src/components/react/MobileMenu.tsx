@@ -53,7 +53,7 @@ export default function MobileMenu({ nav, services = [] }: Props) {
                   >
                     {n.label}
                   </a>
-                  {n.href === '/services' && services.length > 0 && (
+                  {n.href === '/services/' && services.length > 0 && (
                     <button
                       type="button"
                       aria-label={svcOpen ? 'Hide service categories' : 'Show service categories'}
@@ -65,7 +65,7 @@ export default function MobileMenu({ nav, services = [] }: Props) {
                     </button>
                   )}
                 </div>
-                {n.href === '/services' && svcOpen && (
+                {n.href === '/services/' && svcOpen && (
                   <ul className="mt-4 space-y-3 border-l border-ivory/15 pl-5">
                     {services.map((s) => (
                       <li key={s.href}>
@@ -76,7 +76,7 @@ export default function MobileMenu({ nav, services = [] }: Props) {
                 )}
               </motion.div>
             ))}
-            <a href="/contact" onClick={() => setOpen(false)} className="btn-lux mt-6 self-start">Book a call</a>
+            <a href="/contact/" onClick={() => setOpen(false)} className="btn-lux mt-6 self-start">Book a call</a>
           </motion.nav>
         )}
       </AnimatePresence>

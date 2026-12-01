@@ -8,7 +8,7 @@ export default function PortfolioGrid({ projects }: { projects: Project[] }) {
       {projects.map((p, i) => (
         <motion.a
           key={p.slug}
-          href={`/work/${p.slug}`}
+          href={`/work/${p.slug}/`}
           initial={{ opacity: 0, y: 36 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-8% 0px' }}

@@ -5,11 +5,12 @@ import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
   site: 'https://www.luminarymarketingagency.com',
+  trailingSlash: 'always',
   redirects: { '/home-2': '/' },
   integrations: [
     react(),
     // Keep unfinished and placeholder pages out of the sitemap (they are also noindex).
-    sitemap({ filter: (page) => !/\/(work|blog|404)(\/|$)/.test(new URL(page).pathname) }),
+    sitemap({ lastmod: new Date(), filter: (page) => !/\/(work|blog|404)(\/|$)/.test(new URL(page).pathname) }),
   ],
   vite: { plugins: [tailwindcss()] },
 });

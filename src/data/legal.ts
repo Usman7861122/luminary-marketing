@@ -32,7 +32,7 @@ export const privacy: LegalDoc = {
       '<ul><li>To reply to your message and discuss working together.</li><li>To run, secure and improve this website.</li><li>To understand which pages and content are useful, if you accept analytics cookies.</li><li>To measure and improve our own advertising, if you accept marketing cookies.</li><li>To send you updates you asked for. You can unsubscribe at any time.</li><li>To meet legal duties and protect our rights.</li></ul>',
     ] },
     { id: 'cookies', title: 'Cookies and similar tools', body: [
-      'We use a small number of cookies and similar storage. Necessary ones keep the site working. Others are used only if you agree. You can change your choice at any time with the "Cookie settings" link in the footer. Details are in our <a href="/cookies">Cookie Policy</a>.',
+      'We use a small number of cookies and similar storage. Necessary ones keep the site working. Others are used only if you agree. You can change your choice at any time with the "Cookie settings" link in the footer. Details are in our <a href="/cookies/">Cookie Policy</a>.',
     ] },
     { id: 'sharing', title: 'How we share information', body: [
       'We do not sell your personal information for money. We share it only as follows:',
@@ -80,7 +80,7 @@ export const terms: LegalDoc = {
       '<ul><li>copy, scrape or resell our content without permission;</li><li>try to break, overload or gain access to parts of the site or its systems you are not meant to reach;</li><li>send harmful code, spam or false information through our forms;</li><li>use the site in a way that breaks any law or the rights of others.</li></ul>',
     ] },
     { id: 'no-health', title: 'No patient or health information', body: [
-      'Do not send patient, medical or other protected health information through this website. See our <a href="/privacy">Privacy Policy</a>.',
+      'Do not send patient, medical or other protected health information through this website. See our <a href="/privacy/">Privacy Policy</a>.',
     ] },
     { id: 'ip', title: 'Our content and trademarks', body: [
       'The text, design, logos, images, videos and other material on this site belong to Luminary or its licensors and are protected by copyright and other laws. Client names, logos and website screenshots belong to their owners and are shown with permission. You may view and share links to the site, but you may not copy or reuse our material without our written permission.',
@@ -89,7 +89,7 @@ export const terms: LegalDoc = {
       'If you send us a message, ideas or feedback, you allow us to use it to respond to you and to improve our services. We will handle personal information as set out in our Privacy Policy.',
     ] },
     { id: 'no-guarantee', title: 'No guarantee of results', body: [
-      'The site describes services and example outcomes in general terms. Marketing results depend on many things outside our control, such as your market, budget, offers and team. We do not promise any specific number of leads, patients, bookings or revenue. See our <a href="/disclaimer">Disclaimer</a>.',
+      'The site describes services and example outcomes in general terms. Marketing results depend on many things outside our control, such as your market, budget, offers and team. We do not promise any specific number of leads, patients, bookings or revenue. See our <a href="/disclaimer/">Disclaimer</a>.',
     ] },
     { id: 'warranties', title: 'Site provided "as is"', body: [
       'We work to keep the site accurate and available, but we provide it "as is" and "as available", without promises of any kind to the extent the law allows. We do not promise the site will be free of errors or interruptions.',
@@ -138,7 +138,7 @@ export const cookies: LegalDoc = {
       'Some tools we may use, such as analytics or advertising services, set their own cookies. Their use is covered by their own policies. We load them only if you accept the matching category.',
     ] },
     { id: 'more', title: 'More information', body: [
-      `Read our <a href="/privacy">Privacy Policy</a> or write to ${mail}.`,
+      `Read our <a href="/privacy/">Privacy Policy</a> or write to ${mail}.`,
     ] },
   ],
 };
@@ -205,9 +205,9 @@ export const accessibility: LegalDoc = {
 };
 
 export const legalLinks = [
-  { label: 'Privacy Policy', href: '/privacy' },
-  { label: 'Terms', href: '/terms' },
-  { label: 'Cookie Policy', href: '/cookies' },
-  { label: 'Disclaimer', href: '/disclaimer' },
-  { label: 'Accessibility', href: '/accessibility' },
+  { label: 'Privacy Policy', href: '/privacy/' },
+  { label: 'Terms', href: '/terms/' },
+  { label: 'Cookie Policy', href: '/cookies/' },
+  { label: 'Disclaimer', href: '/disclaimer/' },
+  { label: 'Accessibility', href: '/accessibility/' },
 ];

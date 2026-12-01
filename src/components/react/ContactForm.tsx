@@ -99,6 +99,9 @@ export default function ContactForm() {
             </p>
           )}
         </div>
+        <p className="text-sm font-light text-ivory/60">
+          Prefer email? Write to <a className="text-champagne underline-offset-4 hover:underline" href={`mailto:${site.email}`}>{site.email}</a>.
+        </p>
       </form>
 
       {thanks && (

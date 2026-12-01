@@ -9,23 +9,23 @@ export const site = {
   instagram: 'luminarymarketingnewjersey',
   instagramUrl: 'https://www.instagram.com/luminarymarketingnewjersey/',
   // Lambda Function URL that emails the contact form. Paste it here after creating the function.
-  contactEndpoint: '',
+  contactEndpoint: 'https://yacejnodave6obgrmt22cquabq0rhcta.lambda-url.ap-southeast-1.on.aws/',
   nav: [
     { label: 'Home', href: '/' },
-    { label: 'About', href: '/about' },
-    { label: 'Services', href: '/services' },
-    { label: 'The Luminary Difference', href: '/difference' },
-    { label: 'Contact', href: '/contact' },
+    { label: 'About', href: '/about/' },
+    { label: 'Services', href: '/services/' },
+    { label: 'The Luminary Difference', href: '/difference/' },
+    { label: 'Contact', href: '/contact/' },
   ],
 };
 
 export const services = [
-  { title: 'Social media management', image: '/images/services/social.webp', pos: '50% 30%', text: 'Planning, posting and community care for your Instagram, TikTok and Facebook, so your feed always looks like your practice at its best.', href: '/services' },
-  { title: 'Content and reels', image: '/images/services/content.webp', pos: '50% 30%', text: 'Short videos, photo shoots and captions made for aesthetic practices. You stop designing graphics. We handle it all.', href: '/services' },
-  { title: 'Paid advertising', image: '/images/services/ads.webp', pos: '50% 50%', text: 'Meta and Google campaigns aimed at people who are ready to book a consultation, with clear reporting on every dollar.', href: '/services' },
-  { title: 'Local SEO', image: '/images/services/seo.webp', pos: '68% 50%', text: 'Show up first when patients search for your procedures in your city, with a Google profile that earns trust.', href: '/services' },
-  { title: 'Website design', image: '/images/services/web.webp', pos: '50% 40%', text: 'Fast, elegant websites with booking built in, designed to feel as premium as your treatment rooms.', href: '/services' },
-  { title: 'Brand strategy', image: '/images/services/brand.webp', pos: '62% 30%', text: 'A clear voice, look and message that make your practice the obvious choice in your market.', href: '/services' },
+  { title: 'Social media management', image: '/images/services/social.webp', pos: '50% 30%', text: 'Planning, posting and community care for your Instagram, TikTok and Facebook, so your feed always looks like your practice at its best.', href: '/services/' },
+  { title: 'Content and reels', image: '/images/services/content.webp', pos: '50% 30%', text: 'Short videos, photo shoots and captions made for aesthetic practices. You stop designing graphics. We handle it all.', href: '/services/' },
+  { title: 'Paid advertising', image: '/images/services/ads.webp', pos: '50% 50%', text: 'Meta and Google campaigns aimed at people who are ready to book a consultation, with clear reporting on every dollar.', href: '/services/' },
+  { title: 'Local SEO', image: '/images/services/seo.webp', pos: '68% 50%', text: 'Show up first when patients search for your procedures in your city, with a Google profile that earns trust.', href: '/services/' },
+  { title: 'Website design', image: '/images/services/web.webp', pos: '50% 40%', text: 'Fast, elegant websites with booking built in, designed to feel as premium as your treatment rooms.', href: '/services/' },
+  { title: 'Brand strategy', image: '/images/services/brand.webp', pos: '62% 30%', text: 'A clear voice, look and message that make your practice the obvious choice in your market.', href: '/services/' },
 ];
 
 // PLACEHOLDER project names. Replace with real client work.

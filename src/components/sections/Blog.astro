@@ -8,13 +8,13 @@ import { posts } from '../../data/site';
         <p class="eyebrow">Journal</p>
         <h2 id="blog-title" class="h-display mt-6 text-4xl md:text-6xl">Ideas for <span class="text-gold-shine font-medium">growing practices.</span></h2>
       </div>
-      <a href="/blog" class="btn-lux btn-lux--sm">All articles</a>
+      <a href="/blog/" class="btn-lux btn-lux--sm">All articles</a>
     </div>
 
     <div class="grid gap-10 md:grid-cols-3">
       {posts.map((p, i) => (
         <article data-reveal style={`--d:${i * 0.12}s`} class="group lift">
-          <a href={`/blog#${p.slug}`} class="block">
+          <a href={`/blog/#${p.slug}`} class="block">
             <div class="img-round aspect-[4/3]">
               <img src={p.image} alt="" loading="lazy" class="transition-transform duration-[900ms] ease-out group-hover:scale-[1.05]" />
             </div>

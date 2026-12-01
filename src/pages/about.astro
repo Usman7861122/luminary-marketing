@@ -20,7 +20,7 @@ const clients = [
 ];
 ---
 <PageLayout
-  title="About | Luminary Marketing"
+  title="About Brittany Garabedian | Luminary Marketing"
   heading="Meet Brittany Garabedian."
   eyebrow="About Luminary"
   lede="19 years inside plastic surgery and medical aesthetics, now helping practices turn attention into booked patients."
@@ -40,8 +40,8 @@ const clients = [
           <p>Luminary is a full-service marketing, sales and practice growth partner for practices that want more than posts and followers.</p>
         </div>
         <div class="mt-10 flex flex-wrap items-center gap-6">
-          <a href="/contact" class="btn-lux inline-flex">Book a strategy call</a>
-          <a href="/services" class="link-lux">Our services</a>
+          <a href="/contact/" class="btn-lux inline-flex">Book a strategy call</a>
+          <a href="/services/" class="link-lux">Our services</a>
         </div>
       </div>
       <div class="lg:col-span-6" data-reveal="right" style="--d:.12s">
@@ -96,7 +96,7 @@ const clients = [
       <ul class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
         {clients.map((c, i) => (
           <li data-reveal style={`--d:${i * 0.08}s`}>
-            <a href="/services" class="who group relative block aspect-[4/5] overflow-hidden rounded-[14px] bg-obsidian text-ivory shadow-[0_30px_60px_-35px_rgba(22,19,14,.7)]">
+            <a href="/services/" class="who group relative block aspect-[4/5] overflow-hidden rounded-[14px] bg-obsidian text-ivory shadow-[0_30px_60px_-35px_rgba(22,19,14,.7)]">
               <img src={c.image} alt="" loading="lazy" style={`object-position:${c.pos}`} class="absolute inset-0 h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.08]" />
               <div class="absolute inset-0 bg-gradient-to-t from-obsidian/95 via-obsidian/45 to-obsidian/10 transition-opacity duration-500 group-hover:from-obsidian/90"></div>
               <span aria-hidden="true" class="who-ring pointer-events-none absolute inset-3 rounded-[10px] border border-ivory/0 transition-colors duration-500 group-hover:border-champagne/70"></span>
@@ -119,8 +119,8 @@ const clients = [
   <section class="container-lux py-24 text-center md:py-32">
     <h2 class="h-display mx-auto max-w-3xl text-4xl md:text-5xl" data-reveal>Let's talk about turning attention into <span class="text-gold-shine font-medium">patients.</span></h2>
     <div class="mt-10 flex flex-wrap items-center justify-center gap-6">
-      <a href="/contact" class="btn-lux inline-flex">Book a strategy call</a>
-      <a href="/difference" class="link-lux">The Luminary Difference</a>
+      <a href="/contact/" class="btn-lux inline-flex">Book a strategy call</a>
+      <a href="/difference/" class="link-lux">The Luminary Difference</a>
     </div>
   </section>
 </PageLayout>

@@ -101,7 +101,7 @@ export const handler = async (event) => {
   try {
     // Loaded only when sending, so validation can be tested without the AWS SDK.
     const { SESv2Client, SendEmailCommand } = await import('@aws-sdk/client-sesv2');
-    await new SESv2Client({}).send(
+    await new SESv2Client({ region: 'us-east-1' }).send(
       new SendEmailCommand({
         FromEmailAddress: `Luminary Website <${from}>`,
         Destination: { ToAddresses: [to] },

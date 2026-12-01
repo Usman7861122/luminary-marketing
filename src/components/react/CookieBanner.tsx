@@ -76,7 +76,7 @@ export default function CookieBanner() {
       {!custom ? (
         <>
           <p className="text-[0.82rem] leading-6 text-ivory/75">
-            We use cookies to run this site and, with your OK, to see how it is used. <a href="/cookies" className="text-champagne-soft underline underline-offset-4">Cookie policy</a>
+            We use cookies to run this site and, with your OK, to see how it is used. <a href="/cookies/" className="text-champagne-soft underline underline-offset-4">Cookie policy</a>
           </p>
           <div className="mt-4 flex flex-wrap items-center gap-1.5">
             <button type="button" onClick={() => done({ preferences: true, analytics: true, marketing: true })} className={`${btn} bg-champagne text-obsidian hover:bg-champagne-soft`}>Accept all</button>
