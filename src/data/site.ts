@@ -13,7 +13,6 @@ export const site = {
   // Digital business card (/connect/). Paste Brittany's booking link here (Calendly, Google Calendar...). Empty = the button goes to the contact page.
   scheduleUrl: '#',
   cardEmail: 'brittany@luminarymarketingagency.com',
-  showPortfolioOnCard: true,
   nav: [
     { label: 'Home', href: '/' },
     { label: 'About', href: '/about/' },
